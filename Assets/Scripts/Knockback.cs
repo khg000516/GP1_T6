@@ -14,7 +14,27 @@ public class Knockback : MonoBehaviour
     private void Awake()
     {
         rb = GetComponent<Rigidbody2D>();
+        if (rb == null)
+            rb = GetComponentInParent<Rigidbody2D>();
+
+        if (rb == null)
+            rb = GetComponentInChildren<Rigidbody2D>();
         animator = GetComponent<Animator>();
+        if (animator == null)
+            animator = GetComponentInChildren<Animator>();
+
+        if (rb == null)
+        {
+            Debug.LogError(
+                gameObject.name +
+                " : Rigidbody2D를 찾을 수 없습니다. " +
+                "Knockback 오브젝트의 Rigidbody2D 연결을 확인하세요."
+            );
+        }
+    }
+    public void SetAnimator(Animator targetAnimator)
+    {
+        animator = targetAnimator;
     }
 
     public void GetKnockedBack(Transform damageSource, float knockBackThrust)

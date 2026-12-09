@@ -1054,6 +1054,7 @@ GameObject:
   - component: {fileID: 939122716781551727}
   - component: {fileID: 6754941318298352028}
   - component: {fileID: 3888621574906226353}
+  - component: {fileID: 7706819491036209231}
   m_Layer: 21
   m_Name: Enemy4
   m_TagString: Enemy
@@ -1077,6 +1078,7 @@ Transform:
   - {fileID: 6509648690511894266}
   - {fileID: 113550492559847421}
   - {fileID: 7301080739887977360}
+  - {fileID: 774496844168203910}
   m_Father: {fileID: 0}
   m_LocalEulerAnglesHint: {x: 0, y: 1, z: 0}
 --- !u!210 &1237284532719133842
@@ -1245,6 +1247,24 @@ MonoBehaviour:
   m_EditorClassIdentifier: 
   whiteFlashMat: {fileID: 2100000, guid: 40b1dddf51980e847a24a98a15931581, type: 2}
   restoreDefaultMatTime: 0.2
+--- !u!114 &7706819491036209231
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 2265812394051968587}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 30d64c10b6f62fe419810843c9b83511, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: 
+  projectilePrefab: {fileID: 6930316533938065236, guid: 8eb94de31790d9b4588bcf0c46fe49bd,
+    type: 3}
+  firePoint: {fileID: 774496844168203910}
+  projectileDamage: 1
+  attackRange: 6
+  attackCooldown: 1.5
 --- !u!1 &2408897587055017321
 GameObject:
   m_ObjectHideFlags: 0
@@ -3457,6 +3477,37 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 7c562f92f3b8b435d98ac3b65547b755, type: 3}
   m_Name: 
   m_EditorClassIdentifier: 
+--- !u!1 &5925573775867934792
+GameObject:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  serializedVersion: 6
+  m_Component:
+  - component: {fileID: 774496844168203910}
+  m_Layer: 20
+  m_Name: FirePoint
+  m_TagString: Untagged
+  m_Icon: {fileID: 0}
+  m_NavMeshLayer: 0
+  m_StaticEditorFlags: 0
+  m_IsActive: 1
+--- !u!4 &774496844168203910
+Transform:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 5925573775867934792}
+  serializedVersion: 2
+  m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
+  m_LocalPosition: {x: -0.2, y: 0.2, z: 0}
+  m_LocalScale: {x: 1, y: 1, z: 1}
+  m_ConstrainProportionsScale: 1
+  m_Children: []
+  m_Father: {fileID: 1123800846812425421}
+  m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
 --- !u!1 &5962497003386379973
 GameObject:
   m_ObjectHideFlags: 0

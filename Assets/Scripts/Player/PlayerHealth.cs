@@ -21,9 +21,23 @@ public class PlayerHealth : MonoBehaviour
         animator = GetComponent<Animator>();
     }
 
+    // 캐릭터 외형 생성 후 Animator 교체
+    public void SetAnimator(Animator targetAnimator)
+    {
+        animator = targetAnimator;
+    }
+
     private void Start()
     {
         currentHealth = maxHealth;
+        // 플레이어 최초 체력 UI 표시
+        if (GameHUD.Instance != null)
+        {
+            GameHUD.Instance.SetPlayerHealth(
+                currentHealth,
+                maxHealth
+            );
+        }
     }
 
     private void OnCollisionStay2D(Collision2D other)
@@ -40,8 +54,28 @@ public class PlayerHealth : MonoBehaviour
 
     public void TakeDamage(int damage, Transform attackerTransform)
     {
+        if (!canTakeDamage)
+            return;
         canTakeDamage = false;
+        // 원거리 공격 대기 상태 초기화
+        if (PlayerController.Instance != null)
+        {
+            PlayerController.Instance.CancelPendingRangedAttack();
+        }
+        // 플레이어 피격 효과음
+        if (AudioManager.Instance != null)
+        {
+            AudioManager.Instance.PlayPlayerHit();
+        }
         currentHealth -= damage;
+        // 플레이어 체력 UI 갱신
+        if (GameHUD.Instance != null)
+        {
+            GameHUD.Instance.SetPlayerHealth(
+                currentHealth,
+                maxHealth
+            );
+        }
         StartCoroutine(DamageRecoveryRoutine());
         knockback.GetKnockedBack(attackerTransform, knockBackThrustAmount); // 넉백 처리
         StartCoroutine(flash.FlashRoutine());
@@ -59,17 +93,29 @@ public class PlayerHealth : MonoBehaviour
     {
         if (currentHealth <= 0)
         {
-            animator.SetTrigger("4_Death");
-      
+            if (animator != null)
+            {
+                animator.SetTrigger("4_Death");
+            }
+
             Rigidbody2D rb = GetComponent<Rigidbody2D>();
-            rb.velocity = Vector2.zero;
-            GetComponent<PlayerController>().enabled = false;
+            if (rb != null)
+            {
+                rb.velocity = Vector2.zero;
+            }
+            PlayerController controller =
+                GetComponent<PlayerController>();
+
+            if (controller != null)
+            {
+                controller.enabled = false;
+            }
 
             // 일정 시간 후 오브젝트 제거
             StartCoroutine(WaitForDeathAnimation());
-
+  
             // ▶ Enemy 태그를 가진 모든 오브젝트의 AI 스크립트 비활성화
-            GameObject[] enemies = GameObject.FindGameObjectsWithTag("Enemy");
+            /*GameObject[] enemies = GameObject.FindGameObjectsWithTag("Enemy");
             foreach (GameObject enemy in enemies)
             {
                 EnemyAI ai = enemy.GetComponent<EnemyAI>();
@@ -80,7 +126,7 @@ public class PlayerHealth : MonoBehaviour
 
                 Animator ani = enemy.GetComponent<Animator>();
                 if (ani != null) ani.enabled = false;
-            }
+            }*/
         }
     }
 
@@ -88,7 +134,10 @@ public class PlayerHealth : MonoBehaviour
     {
         // death 애니메이션 길이에 맞춰서 대기
         //yield return new WaitForSeconds(animator.GetCurrentAnimatorStateInfo(0).length);
-        yield return new WaitForSeconds(1f);
+        yield return new WaitForSeconds(0.9f);
+        Debug.Log("게임오버호출전");
+        GameManager.Instance.GameOver(); //추가
+        Debug.Log("게임오버호출후");
         //gameObject.SetActive(false);
         //Destroy(gameObject);
     }
